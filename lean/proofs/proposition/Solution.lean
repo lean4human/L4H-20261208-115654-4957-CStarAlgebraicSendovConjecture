@@ -137,7 +137,7 @@ private theorem sendovCritical_admissible (s : ℝ) (hsl : -1 ≤ s) (hsu : s �
 
 /-- For the cubic with roots `t, -1, 1`, a continuous critical point cannot stay within
 unit distance of `t` as `t` runs from `-1` to `1`. -/
-theorem wishpool_disproof : ¬ wishpool_target_prop.{u} := by
+private theorem sendovCubicDisproof : ¬ wishpool_target_prop.{u} := by
   intro conjecture
   let b : Fin (3 - 1) → C(SendovInterval.{u}, ℂ) :=
     sendovCriticalRoots
@@ -203,3 +203,6 @@ theorem wishpool_disproof : ¬ wishpool_target_prop.{u} := by
     ContinuousMap.zero_apply, Complex.zero_re, hRe, zero_mul, mul_zero, zero_sub, sub_zero,
     add_zero] at hEq
   nlinarith [sq_nonneg (z y).im]
+
+/-- The universe-polymorphic disproof of the frozen proposition. -/
+theorem wishpool_disproof : ¬ wishpool_target_prop := sendovCubicDisproof
