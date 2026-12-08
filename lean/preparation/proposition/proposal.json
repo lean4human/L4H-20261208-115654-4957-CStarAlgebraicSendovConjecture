@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be a unital complex C*-algebra with identity $1_A$.",
+      "id": "algebra-and-degree",
+      "lean_fragment": "∀ (A : Type u) [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_A^*(c,1)=\\{z\\in A:(z-c)(z-c)^*\\le 1_A\\}.",
+      "id": "unit-discs",
+      "lean_fragment": "(z - a) * star (z - a) ≤ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The hat indicates the omitted factor. Each product keeps the original order of its remaining factors.",
+      "id": "ordered-deletion",
+      "lean_fragment": "∑ j : Fin n, ((List.ofFn fun i => z - a i).eraseIdx j).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "b_k=\\sum_{j=1}^{n}\\omega_{kj}a_j,\\qquad",
+      "id": "derivative-roots-and-weights",
+      "lean_fragment": "∃ w : Fin n → A, (∀ j, 0 ≤ w j) ∧ b = ∑ j, w j * a j ∧ (∑ j, w j) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "must there exist $b\\in A$ such that $p'(b)=0$ and $b\\in D_A^*(a_j,1)$?",
+      "id": "root-wise-existence",
+      "lean_fragment": "∀ j, ∃ z : A, cstarSendovDerivative a z = 0 ∧ cstarSendovUnitDisc (a j) z",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-add6ec2a1bf8df6550bfce6d0fed97f618830e6f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition specifies ordered factor deletion, the closed disc in the C*-order, and the separate nonnegative left-weight condition for each listed derivative zero.",
+      "credit": "K. Mahesh Krishna posed Conjecture 2.5 in arXiv:2203.06916v1 in March 2022 and proved the degree-two case in Theorem 2.6. The paper attributes the classical scalar conjecture to Blagovest Sendov.",
+      "motivation": "Krishna asks whether the scalar unit-distance bound from a polynomial root to a derivative zero extends to unital C*-algebras.",
+      "statement": "For each $j\\in\\{1,\\ldots,n\\}$, must there exist $b\\in A$ such that $p'(b)=0$ and $b\\in D_A^*(a_j,1)$?",
+      "title": "C*-Algebraic Sendov’s Conjecture (Krishna, Conjecture 2.5)"
+    },
+    "zh": {
+      "contribution": "Lean 命题明确导式逐项删去一个因子且保留其余因子的顺序，用 C* 偏序定义闭盘，并要求每个列出的导式零点分别满足非负左权重条件。",
+      "credit": "K. Mahesh Krishna 于 2022 年 3 月提交的 arXiv:2203.06916v1 提出猜想 2.5，并在定理 2.6 证明二次情形。论文将经典标量猜想归于 Blagovest Sendov。",
+      "motivation": "Krishna 问复多项式的根到导数零点的单位距离界能否推广到有单位元的 C* 代数。",
+      "statement": "对每个 $j\\in\\{1,\\ldots,n\\}$，是否都存在 $b\\in A$，使得 $p'(b)=0$ 且 $b\\in D_A^*(a_j,1)$？",
+      "title": "C* 代数版 Sendov 猜想（Krishna，猜想 2.5）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-115654-4957-CStarAlgebraicSendovConjecture",
+  "review_scope": {
+    "boundary_cases": "Degree one is excluded by the source. At degree zero there are no input indices. The closed-disc inequality includes equality.",
+    "correspondence": {
+      "conclusion": "For each input root there exists a derivative zero in the closed unit disc centered there.",
+      "correspondence": "Fin n indexes the ordered input factors and Fin (n−1) the derivative-root list. The Lean target checks all conditions on each list entry before asserting the pointwise existence conclusion over the algebra.",
+      "definitions": "Definition 2.3 at radius one, the displayed ordered deletion sum in Conjecture 2.5, and the left-weight formula in Theorem 2.2, equation (1).",
+      "hypotheses": "The algebra is unital and complex. The degree is at least two. The input roots and listed derivative roots lie in the unit disc about zero. Each listed derivative root has its own nonnegative left weights summing to the unit.",
+      "reviewer": "site-review-bXo52eyFMIEZVKclY0Q3F0y8TTPQrBdG3cUyN3R3_x4",
+      "scope": "This entry is the general C*-algebraic conjecture. Conjecture 2.4 additionally requires a commutative algebra with dense invertibles. Conjecture 1.1 is scalar. Theorem 2.6 establishes degree two. The journal version also states a complete-factorization variant, Conjecture 4.",
+      "source_statement": "Conjecture 2.5, §2, p. 3, of K. Mahesh Krishna, arXiv:2203.06916v1. The corresponding journal statement is Conjecture 3 on p. 60."
+    },
+    "dependencies": "The exact checked target uses Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and Lean 4.35.0. Original source dependencies are Definition 2.3, Conjecture 2.5 and equation (1).",
+    "domains": "Unital complex C*-algebras, finite indexed sequences of factors of degree at least two, and derivative zeros in the full algebra.",
+    "nonvacuity": "The scalar case includes the ordinary complex disc. The continuous-function cubic supplies explicit witnesses to all the hypotheses in degree three, with critical roots b± = (t ± √(t²+3))/3.",
+    "preparer": "site-publication-add6ec2a1bf8df6550bfce6d0fed97f618830e6f",
+    "reviewer": "site-review-bXo52eyFMIEZVKclY0Q3F0y8TTPQrBdG3cUyN3R3_x4",
+    "source_sha256": "42a233a262dfa458aa545cbc2b1f75aeaab0f26498968525ef44f112ab6a36ee",
+    "target_digest": "7e1029d865c842878e0d2a777e603e33142afc70eafe54ee1e4c02676112fccc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "K. Mahesh Krishna"
+    ],
+    "locator": "§2, Conjecture 2.5, p. 3. Definition 2.3 gives the disc, and equation (1) is in Theorem 2.2, p. 2.",
+    "path": "README.md",
+    "prior_credit": "The scalar conjecture is attributed to Blagovest Sendov in §1. K. Mahesh Krishna formulated the C*-algebraic conjecture in §2 and proved its degree-two case in Theorem 2.6, where the midpoint is a derivative zero in both unit discs centered at the two roots.",
+    "revision": "add6ec2a1bf8df6550bfce6d0fed97f618830e6f",
+    "sha256": "42a233a262dfa458aa545cbc2b1f75aeaab0f26498968525ef44f112ab6a36ee"
+  },
+  "source_digest": "42a233a262dfa458aa545cbc2b1f75aeaab0f26498968525ef44f112ab6a36ee",
+  "sources": {
+    "README.md": {
+      "sha256": "42a233a262dfa458aa545cbc2b1f75aeaab0f26498968525ef44f112ab6a36ee"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.CStarAlgebra.ContinuousMap\nimport Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order\n\nopen scoped BigOperators\n\nuniverse u\n\n/-- The formal derivative of the ordered factorization in Conjecture 2.5.\nIn each term, only the indicated factor is erased. -/\ndef cstarSendovDerivative {A : Type*} [Ring A] {n : ℕ} (a : Fin n → A) (z : A) : A :=\n  ∑ j : Fin n, ((List.ofFn fun i => z - a i).eraseIdx j).prod\n\n/-- Definition 2.3 at radius one. -/\ndef cstarSendovUnitDisc {A : Type*} [Ring A] [Star A] [LE A] (a z : A) : Prop :=\n  (z - a) * star (z - a) ≤ 1\n\n/-- Equation (1), with nonnegative weights multiplying on the left. -/\ndef cstarSendovRootCondition {A : Type*} [Ring A] [LE A] {n : ℕ}\n    (a : Fin n → A) (b : A) : Prop :=\n  ∃ w : Fin n → A, (∀ j, 0 ≤ w j) ∧ b = ∑ j, w j * a j ∧ (∑ j, w j) = 1\n\n/-- Krishna's C*-algebraic Sendov conjecture, arXiv:2203.06916v1, Conjecture 2.5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (A : Type u) [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]\n    (n : ℕ), 2 ≤ n → ∀ (a : Fin n → A) (b : Fin (n - 1) → A),\n    (∀ j, cstarSendovUnitDisc 0 (a j)) →\n    (∀ k, cstarSendovDerivative a (b k) = 0 ∧ cstarSendovUnitDisc 0 (b k) ∧\n      cstarSendovRootCondition a (b k)) →\n    ∀ j, ∃ z : A, cstarSendovDerivative a z = 0 ∧ cstarSendovUnitDisc (a j) z\n",
+    "state": "preparing",
+    "target_digest": "7e1029d865c842878e0d2a777e603e33142afc70eafe54ee1e4c02676112fccc"
+  },
+  "target_id": "proposition"
+}

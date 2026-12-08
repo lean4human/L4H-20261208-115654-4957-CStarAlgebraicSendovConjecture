@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source excludes degree one. Degree zero, if admitted by the natural number convention, has an empty root-wise conclusion.",
+      "clause": "algebra-and-degree",
+      "conclusion": "The root-wise property is asserted for each admissible input in each such algebra.",
+      "definitions": "CStarAlgebra supplies the scalar field, multiplication, unit, norm, completeness, and involution. StarOrderedRing expresses the C*-order via the positive cone.",
+      "dependencies": "Mathlib CStarAlgebra and StarOrderedRing.",
+      "hypotheses": "The algebra may be noncommutative. Conjecture 2.5 imposes no density of invertibles.",
+      "nonvacuity": "The scalar algebra and the algebra of continuous complex functions on the unit interval are both admissible.",
+      "quantifiers": "The target ranges over every unital complex C*-algebra and every degree at least two.",
+      "scope_and_credit": "K. Mahesh Krishna, arXiv:2203.06916v1, Conjecture 2.5, p. 3. The dense-invertibles conjecture 2.4 is a separate item.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed, as required for a closed disc.",
+      "clause": "unit-discs",
+      "conclusion": "The witness lies in the disc centered at the particular input root.",
+      "definitions": "Definition 2.3 uses the right-hand side √r times the unit. At r = 1, this equals the unit. The star and multiplication appear in the displayed source order.",
+      "dependencies": "The C*-involution, order and unit used in the same algebra as the roots.",
+      "hypotheses": "Every input and listed derivative root belongs to the disc centered at zero.",
+      "nonvacuity": "In the scalar algebra the definition gives the ordinary closed unit disc.",
+      "quantifiers": "Disc membership is checked for every input root and listed derivative root, and for the witness attached to each input root.",
+      "scope_and_credit": "Krishna, Definition 2.3 and Conjecture 2.5, p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In degree two the sum is (z − a₂) + (z − a₁). Equal values at different indices remain separate factors.",
+      "clause": "ordered-deletion",
+      "conclusion": "The listed and sought zeros are zeros of this same ordered deletion sum.",
+      "definitions": "List.ofFn builds the factors in increasing index order. eraseIdx removes exactly the indexed factor. List.prod retains the order of the remaining factors.",
+      "dependencies": "Mathlib finite sums, ordered lists and ring products.",
+      "hypotheses": "The input is an indexed factorization with each input root in the unit disc.",
+      "nonvacuity": "For the cubic with roots t, −1, 1 in the continuous-function algebra the formula expands to 3z² − 2tz − 1.",
+      "quantifiers": "The expression is defined for every z in the algebra, with one term for each index j.",
+      "scope_and_credit": "The displayed formal derivative in Krishna, Conjecture 2.5, p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is one listed derivative root in degree two. Positivity is the nonnegative C*-cone. The explicit list reading allows multiplicity.",
+      "clause": "derivative-roots-and-weights",
+      "conclusion": "These three conditions suffice as hypotheses of the frozen root-wise question.",
+      "definitions": "The equation gives a sum of left products wⱼ * aⱼ, with each wⱼ positive in the C*-order and their sum equal to the unit.",
+      "dependencies": "Equation (1), finite algebra sums, and the positive cone.",
+      "hypotheses": "Every listed root separately satisfies derivative equality to zero, membership in the original unit disc and the equation (1) representation. The invertible-difference condition in Theorem 2.2 is used for that theorem.",
+      "nonvacuity": "For both continuous cubic derivative roots b, the weight triple (0, (1−b)/2, (1+b)/2) satisfies the condition. The derivative also splits into two distinct continuous linear factors up to its leading coefficient.",
+      "quantifiers": "The target checks the listed n−1 roots individually. Each k has its own existential choice of weights. Since the conclusion is independent of the list, the universally quantified list in the implication expresses the source assumption that such a list is available.",
+      "scope_and_credit": "Krishna, Conjecture 2.5, p. 3, and Theorem 2.2, equation (1), p. 2. The separately stated journal Conjecture 4 explicitly asks for a complete factorization as its hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The midpoint gives the witness at both input indices in degree two.",
+      "clause": "root-wise-existence",
+      "conclusion": "A derivative zero is required for every input index within its closed unit disc.",
+      "definitions": "The two conjuncts are exact vanishing of the formal derivative and unit-disc membership centered at the indexed input root.",
+      "dependencies": "Ordered deletion and the closed unit-disc predicate defined by the frozen Lean target.",
+      "hypotheses": "The input factor and derivative-root conditions are those of Conjecture 2.5.",
+      "nonvacuity": "Degree two has admissible inputs and a witness as proved in Theorem 2.6. The cubic continuous-function example shows the general conclusion can fail.",
+      "quantifiers": "Each input root index gets its own existential witness z, and the witness ranges over the entire algebra.",
+      "scope_and_credit": "K. Mahesh Krishna formulated the C*-algebraic claim and proved the degree-two case in Theorem 2.6. Section 1 attributes the classical scalar conjecture to Sendov.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1b1077a3a13d75e932a532943607ddab798374449db3c25752054ce97dbe7ed5",
+  "repository": "lean4human/L4H-20261208-115654-4957-CStarAlgebraicSendovConjecture",
+  "reviewer_operation": "site-review-bXo52eyFMIEZVKclY0Q3F0y8TTPQrBdG3cUyN3R3_x4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript and the submitted Chinese text preserve the unital complex setting, ordered derivative, radius-one C*-order inequalities, equation (1) for each listed root and the zero sought for each input root. The exact Lean target uses the same hypotheses and conclusion. The explicit list is the reading of “admits roots” in the original wording. The cubic counterexample also has a complete factorization into two distinct continuous derivative roots and satisfies the weighting and disc conditions for both, so that reading yields the same negative answer for the general conjecture. Krishna’s Theorem 2.6 supplies the degree-two result. It leaves the general conjecture as an open question in the cited source.",
+  "source_digest": "42a233a262dfa458aa545cbc2b1f75aeaab0f26498968525ef44f112ab6a36ee",
+  "target_id": "proposition"
+}
