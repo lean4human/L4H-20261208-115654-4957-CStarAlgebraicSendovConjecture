@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-115654-4957-CStarAlgebraicSendovConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $j\\in\\{1,\\ldots,n\\}$, must there exist $b\\in A$ such that $p'(b)=0$ and $b\\in D_A^*(a_j,1)$?",
+          "title": "C*-Algebraic Sendov’s Conjecture (Krishna, Conjecture 2.5)",
+          "value": "This asks whether the scalar unit-distance bound from a root to a critical point extends to a C*-algebra with ordered multiplication and an algebra-valued root representation."
+        },
+        "zh": {
+          "statement": "对每个 $j\\in\\{1,\\ldots,n\\}$，是否都存在 $b\\in A$，使得 $p'(b)=0$ 且 $b\\in D_A^*(a_j,1)$？",
+          "title": "C* 代数版 Sendov 猜想（Krishna，猜想 2.5）",
+          "value": "该猜想检验从多项式根到临界点的单位距离界，能否推广到使用有序乘法和代数值权重表示的 C* 代数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "K. Mahesh Krishna"
+        ],
+        "locator": "§2, Conjecture 2.5, p. 3. Definition 2.3 gives the disc, and equation (1) is in Theorem 2.2, p. 2.",
+        "path": "README.md",
+        "prior_credit": "The scalar conjecture is attributed to Blagovest Sendov in §1. K. Mahesh Krishna formulated the C*-algebraic conjecture in §2 and proved its degree-two case in Theorem 2.6, where the midpoint is a derivative zero in both unit discs centered at the two roots.",
+        "revision": "add6ec2a1bf8df6550bfce6d0fed97f618830e6f",
+        "sha256": "42a233a262dfa458aa545cbc2b1f75aeaab0f26498968525ef44f112ab6a36ee"
+      },
+      "state": "preparing",
+      "target_digest": "7e1029d865c842878e0d2a777e603e33142afc70eafe54ee1e4c02676112fccc"
+    }
+  }
 }
